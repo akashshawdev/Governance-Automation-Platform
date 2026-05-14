@@ -1,0 +1,43 @@
+# Policy 2: PII column sensitivity tagging — HIGH
+# Any column whose name contains a PII keyword must be labelled
+# confidential or restricted, not left as internal or public.
+---
+name: pii_column_sensitivity_tagging
+description: >
+  Columns whose names match known PII patterns (email, name, phone,
+  address, dob, ssn, iban, card_number, etc.) must carry a sensitivity
+  label of 'confidential' or 'restricted'. Under-labelled PII columns
+  create data discovery and GDPR compliance gaps.
+category: pii
+severity: high
+rule_type: column_check
+applies_to_types:
+  - table
+  - view
+applies_to_domains: []
+rule_definition:
+  pii_columns_must_be_tagged:
+    - email
+    - phone
+    - mobile
+    - name
+    - surname
+    - address
+    - postcode
+    - dob
+    - date_of_birth
+    - ssn
+    - national_id
+    - passport
+    - iban
+    - card_number
+    - account_number
+    - ip_address
+    - user_id
+    - customer_id
+  require_column_descriptions: false
+remediation_hint: >
+  Update the column metadata in asset.metadata_json["columns"] to set
+  sensitivity to "confidential" or "restricted" for each flagged column.
+  Re-run the PII detection scan after updating.
+is_active: true

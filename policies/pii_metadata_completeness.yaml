@@ -1,0 +1,28 @@
+# Policy 1: PII metadata completeness — CRITICAL
+# Every asset containing PII must have a declared GDPR lawful basis,
+# a data steward assigned, and a description.
+---
+name: pii_metadata_completeness
+description: >
+  All data assets containing personal data must have a declared GDPR
+  lawful basis, a named data steward, and a meaningful description.
+  Failure to comply is a GDPR Article 30 record-keeping violation.
+category: pii
+severity: critical
+rule_type: metadata_check
+applies_to_types:
+  - table
+  - view
+  - file
+applies_to_domains: []   # applies to ALL domains
+rule_definition:
+  required_fields:
+    - description
+    - steward_email
+  pii_must_have_basis: true
+remediation_hint: >
+  Set gdpr_basis to one of: consent, contract, legal_obligation,
+  vital_interests, public_task, or legitimate_interest.
+  Assign a steward_email and add a description via the asset API
+  or the governance dashboard.
+is_active: true

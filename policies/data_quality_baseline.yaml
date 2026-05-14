@@ -1,0 +1,30 @@
+# Policy 3: Data quality baseline — MEDIUM
+# Every production table must have row_count populated, column_count
+# set, and a null rate below 5%.
+---
+name: data_quality_baseline
+description: >
+  Production data assets must meet baseline quality thresholds:
+  row_count and column_count must be recorded, and the overall
+  null rate must not exceed 5%. Assets breaching this policy are
+  flagged for review before use in analytics or reporting pipelines.
+category: quality
+severity: medium
+rule_type: quality_check
+applies_to_types:
+  - table
+  - view
+applies_to_domains:
+  - payments
+  - customers
+  - risk
+  - analytics
+rule_definition:
+  require_row_count_populated: true
+  min_row_count: 0
+  max_null_rate: 0.05
+remediation_hint: >
+  Populate row_count and column_count by running the metadata sync job.
+  If null_rate exceeds 5%, investigate upstream ETL pipelines for
+  data quality issues and file a data quality incident.
+is_active: true
